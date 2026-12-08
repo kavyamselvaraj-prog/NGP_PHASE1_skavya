@@ -26,7 +26,7 @@ class Main
         System.out.printf("%.2f",f);
     }
 }
-// 3. Scanner function using char and print
+// 4. Scanner function using char and print
 import java.util.*;
 class Main
 {
@@ -37,4 +37,38 @@ class Main
         System.out.print(ch);
     }
 }
-
+// 5. Conditional statements
+import java.util.*;
+class Main
+{
+ public static void main (String[] args) 
+            {
+    Scanner obj=new Scanner(System.in);
+        int a=obj.nextInt();
+        if(a>0){
+        System.out.print("Positive");}
+        else if(a==0)
+        {
+        System.out.print("Zero");
+        }
+        else
+        System.out.print("Negative");
+        }
+    }
+// 6. Conditional statements
+import java.util.*;
+class Main
+{
+ public static void main (String[] args) 
+            {
+    Scanner obj=new Scanner(System.in);
+        int a=obj.nextInt();
+        if(a%3==0){
+        System.out.print("DIVISIBLE BY 3");}
+        else 
+        {
+        System.out.print("NOT DIVISIBLE BY 3 and REMAINDER IS" +a%3);
+        }
+        
+        }
+    }

@@ -17,7 +17,7 @@ import java.util.*;
 
 // 3. Scanner function using float and printf
 import java.util.*;
-class main
+class Main
 {
  public static void main (String[] args) 
     {
@@ -26,3 +26,15 @@ class main
         System.out.printf("%.2f",f);
     }
 }
+// 3. Scanner function using char and print
+import java.util.*;
+class Main
+{
+ public static void main (String[] args) 
+    {
+    Scanner obj=new Scanner(System.in);
+        char ch=obj.next().charAt(0);
+        System.out.print(ch);
+    }
+}
+

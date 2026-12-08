@@ -1,6 +1,28 @@
+// 1. using escape sequence 
 public class Main
 {
 	public static void main(String[] args) {
 		System.out.println("NGP \"CS\" Batch");
 	}
+}
+
+// 2. Scanner function using int and print
+import java.util.*;
+ public static void main (String[] args) {
+    {Scanner obj=new Scanner(System.in);
+        int a=obj.nextInt();
+        System.out.print(a%10);
+    }
+}
+
+// 3. Scanner function using float and printf
+import java.util.*;
+class main
+{
+ public static void main (String[] args) 
+    {
+    Scanner obj=new Scanner(System.in);
+        float f=obj.nextFloat();
+        System.out.printf("%.2f",f);
+    }
 }

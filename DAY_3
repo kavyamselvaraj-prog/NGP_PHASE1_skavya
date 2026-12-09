@@ -115,3 +115,42 @@ public class Main
 	  
 	}	
 }
+
+//7.Count the digits in a given number using while loop:
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	  Scanner obj=new Scanner(System.in);
+	    int n=obj.nextInt();
+	    int c=0;
+	    while(n!=0)
+	     {   
+	         n=n/10;
+	         c++;
+	     }
+	         System.out.println("No of digits:"+c);
+	  
+	}	
+}
+
+//8. Sum of digits:
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	  Scanner obj=new Scanner(System.in);
+	    int n=obj.nextInt();//123
+	    int sum=0;
+	    while(n!=0)
+	     {   
+	        int d=n%10;
+	         sum+=d;;
+	         n=n/10;
+	         
+	         
+	     }
+	         System.out.println("Sum"+sum);
+	  
+	}	
+}

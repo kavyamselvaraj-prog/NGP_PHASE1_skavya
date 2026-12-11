@@ -1,4 +1,28 @@
 
+//1.Square pattern:
+import java.util.*;
+public class Main
+{
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+int n = sc.nextInt();
+int row,col;
+for(row=0;row<n;row++,System.out.println()){
+   for(col=0;col<n;col++){
+       if(row==0||row==n-1||col==0||col==n-1)
+           System.out.print("*");
+       else
+           System.out.print(" ");
+   }
+}
+}
+}
+Output:
+****
+*  *
+*  *
+****
+
 //2. diagonal star
 *       *
  *    *
@@ -26,7 +50,7 @@ public static void main(String[] args)
 }}
 
 
-//3. 0s and 1s
+//3. 0s and 1s Pattern:
 1010
 0101
 1010
@@ -51,7 +75,7 @@ public static void main(String[] args)
 }}
 
 
-
+NOTES:
 //Data Structures 
 • When memory is allocated continuously, the memory blocks are 
 organized in a systematic manner. 
@@ -97,9 +121,27 @@ datatype arrayname[]=new datatype[];
 
 
 
+//1.Array basic code:
+import java.util.*;
+public class Main
+{
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+int n = sc.nextInt();//size of the element
+int arr[]=new int[n];
+for(int i=0;i<n;i++)
+arr[i]=sc.nextInt();
+for(int i=0;i<n;i++)
+System.out.print(arr[i]+" ");
+}
+}
+Sample Output:
+space for input:4
+input:1 2 3 4
+Output:1 2 3 4
 
 
-// Sum of elements using array:
+// 2.Sum of elements using array:
 2
 10 11
 Sum21
@@ -124,7 +166,7 @@ public static void main(String[] args)
 }
 
 
-//odd or even using array:
+//3.odd or even using array:
 3
 11 2 13
 1
@@ -149,6 +191,23 @@ public static void main(String[] args)
   }
   System.out.println(even);
   System.out.println(odd);
+}    
 }
-    
+
+4.SWAPING OF TWO NUMBERS
+import java.util.*;
+public class Main
+{
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+int a = sc.nextInt();
+int b = sc.nextInt();
+System.out.println(a+" "+b);
+a=a^b;
+b=a^b;
+a=a^b;
+System.out.println(a+" "+b);
+
+}
+}
 }

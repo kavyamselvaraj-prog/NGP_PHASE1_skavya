@@ -211,3 +211,152 @@ System.out.println(a+" "+b);
 }
 }
 }
+
+
+//5.ZOGO QUESTION
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		int a = sc.nextInt();
+		int arr[]=new int[a];
+		int c=0,sum=0;
+		for(int i=0; i<a; i++){
+			arr[i]=sc.nextInt();
+			if(arr[i]%2==0&&arr[i]%3==0){
+			   sum=sum+arr[i];
+			   c++;
+			    
+			}
+		}
+		float avg=sum/c;
+		System.out.printf("Avg:%.2f",avg);
+		
+	}
+}
+Sample output:
+3
+21 18 3
+Avg:18.00
+
+//
+6.REVERSE THE NUMBER IN ARRAY
+import java.util.*;
+class Main{
+    public static void main (String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+        for(int i=0;i<n;i++)
+        arr[i]=sc.nextInt();
+        for(int i=n-1;i>=0;i--){
+                System.out.println(arr[i]);
+        }
+ 
+    }
+}
+Sample output:
+10 20 30 40
+40 30 20 10
+
+USING ARRAY INDEX
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		int n = sc.nextInt();
+		int arr[]=new int[n];
+		for(int i=0;i<n;i++)
+		arr[i]=sc.nextInt();
+		int s=0,e=n-1;
+		while(s<e){
+		    int temp=arr[s];
+		    arr[s]=arr[e];
+		    arr[e]=temp;
+		    s++;
+		    e--;
+		}
+	    for(int i=0;i<n;i++)
+	    System.out.print(arr[i]+" ");
+		
+	}
+}
+
+//7.LINEAR SEARCH
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		int n = sc.nextInt();
+		int arr[]=new int[n];
+		for(int i=0;i<n;i++)
+		arr[i]=sc.nextInt();
+		int flag = 0;
+		int key = sc.nextInt();
+		for(int i=0;i<n;i++){
+		    if(arr[i]==key)
+		        flag++;
+		        System.out.print("Element found.");
+		        break;
+		}
+	}
+}
+
+//8.SWAPPING OF THE ELEMENTS IN THE ARRAY:
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        for (int i = 0; i < n - 1; i+=2) {
+            int temp = arr[i];
+            arr[i] = arr[i + 1];
+            arr[i + 1] = temp;
+        }
+
+        for (int i = 0; i < n; i++) {
+            System.out.print(arr[i] + " ");
+        }
+
+        sc.close();
+    }
+}
+Sample Output:
+10 20 30 40 50 60
+20 10 40 30 60 50
+
+//9.rearranging 0s and 1s
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int arr[]=new int[n];
+        int zc=0,i;
+        for(i=0;i<n;i++){
+            arr[i]=sc.nextInt();
+            if(arr[i]==0)
+                zc++;
+        }
+        for(i=0;i<zc;i++)
+        arr[i]=0;
+        for(i=zc;i<n;i++)
+        arr[i]=1;
+        for(i=0;i<n;i++)
+        System.out.print(arr[i]+" ");
+        sc.close();
+    }
+}
+Sample Output:
+10101
+00111

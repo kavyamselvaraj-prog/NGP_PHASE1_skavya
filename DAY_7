@@ -1,0 +1,298 @@
+
+
+Skip to content
+Using Dr.N.G.P. Institute of Technology Mail with screen readers
+
+27 of 1,106
+(no subject)
+Inbox
+
+JOSS RESHMA A 25SC013 <25sc013@drngpit.ac.in>
+Attachments
+Mon, Dec 14, 4:28 PM (7 days ago)
+to me
+
+
+ One attachment
+  •  Scanned by Gmail
+DAY_7.txt
+100%
+1.String
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s=sc.nextLine();//next() - give and take one word
+		System.out.print(s);
+	}
+}
+Sample Output:
+input:NGP CS
+output:NGP CS
+2.String length
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s=sc.nextLine();
+		int c=0;
+		for(char ch:s.toCharArray())
+		c++;
+		System.out.print(c);
+	}
+}
+Sample Output:
+input:Rose
+output:4
+3.Counting words
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s=sc.nextLine();
+		int w=0;
+		for(char ch:s.toCharArray())
+		{
+		 if(ch==' ')
+		 w++;
+		}
+		System.out.print("No.of.Words:"+(w+1));
+	}
+}
+Sample output:
+input:Slow and steady
+output:3
+4.Using trim
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s=sc.nextLine().trim();
+		int w=0;
+		for(char ch:s.toCharArray())
+		{
+		 if(ch==' ')
+		 w++;
+		}
+		System.out.print("No.of.Words:"+(w+1));
+	}
+}
+Sample Output:
+input: Joss Reshma 
+output:2
+5.Counting the vowels
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s=sc.nextLine();//.toUpperCase or .toLowercase
+		int c=0;
+		for(char ch:s.toCharArray())
+		{
+		 if(ch=='A'||ch=='E'||ch=='I'||ch=='O'||ch=='U'||ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u')
+		 c++;
+		}
+		System.out.print("Vowels count:"+(w));
+	}
+}
+Sample output:
+input:area
+output:3
+Definition of toUpperCase or toLowercase:we can convert the characters to either one of this and calculate the vowels.
+6.
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s=sc.nextLine();
+		for(char ch:s.toCharArray())
+		{
+		
+		    ch=(char)(ch+32);
+		    System.out.print(ch);
+		}
+	}
+}
+Sample Output:
+input:APPLE
+output:apple
+7.Toggling the input
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s=sc.nextLine();
+		for(char ch:s.toCharArray())
+		{
+		    if(ch>='A' && ch<='Z')//We can also use ascii values for the characters.
+		    System.out.print((char)(ch+32));
+		    else if(ch>='a' && ch<='z')
+		    System.out.print((char)(ch-32));
+		    else
+		    System.out.print(ch);
+		}
+	}
+}
+Sample Output:
+input:Apple@123
+output:aPPLE@123
+8.Reversing the String
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s=sc.nextLine();
+		String rev=" ";
+		for(char ch:s.toCharArray())
+		{
+		    rev=ch+rev;
+		}
+		System.out.print(rev);
+	}
+}
+Sample Output:
+input:topic
+output:cipot
+9.Frequency based problems.
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s=sc.nextLine();
+	    int arr[]=new int[256];
+		for(char ch:s.toCharArray())
+		{
+		    arr[ch]++;
+		}
+		for(int i=0;i<256;i++){
+		    if(arr[i]==1)
+		    System.out.print((char)(i));
+		}
+	}
+}
+Sample output:
+input:BANANA
+output:B
+
+[printing the duplicate element :>]
+10.Frequency along with the characters
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s=sc.nextLine();
+	    int arr[]=new int[256];
+		for(char ch:s.toCharArray())
+		{
+		    arr[ch]++;
+		}
+		for(int i=0;i<256;i++){
+		    if(arr[i]>0)
+		    System.out.println((char)(i)+"="+arr[i]);
+		}
+	}
+}
+Sample Output:
+input:BANANA
+output:B=1
+	   A=3
+	   N=2
+11.String Palindrome
+import java.util.*;
+class Main{
+    public static void main (String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        String rev="";
+        for(char ch:s.toCharArray()){
+            rev=ch+rev;
+         
+        }
+        if(s.equals(rev))
+        System.out.print("String is a Palindrome");
+        else
+        System.out.print("String is not  a Palindrome");
+    }
+}
+Sample Output:
+input:area
+output:String is not a Palindrome
+12.Reverse the each word in the given sentence
+import java.util.*;
+class Main{
+    public static void main (String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s=sc.nextLine();
+        String res="";
+        String b[]=s.split(" ");
+        for(String w:b){
+            String rev="";
+            for(char ch:w.toCharArray())
+            rev=ch+rev;
+            res=res+rev+" ";
+        }
+        System.out.print(res.trim());
+        
+    }
+}
+Sample Output:
+input:Slow and Steady 
+output:wolS dna ydaetS
+13.Append the string using StringBuilder
+import java.util.*;
+class Main{
+    public static void main (String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s=sc.nextLine();
+        String s1=sc.nextLine();
+        StringBuilder obj = new StringBuilder(s);
+        obj.append(s1);
+        System.out.print(obj);
+    }
+}
+Sample Output:
+input:Joss
+	  Reshma
+output:JossReshma
+14.Deletion using StringBuilder
+import java.util.*;
+class Main{
+    public static void main (String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s=sc.nextLine();
+        int st=sc.nextInt();
+        int e=sc.nextInt();
+        StringBuilder obj = new StringBuilder(s);
+        obj.delete(st,e);
+        System.out.print(obj);
+    }
+}
+Sample Output:
+input:Happy  0 2
+output:ppy
+15.Deletion using index value
+import java.util.*;
+class Main{
+    public static void main (String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s=sc.nextLine();
+        int d=sc.nextInt();
+        StringBuilder obj = new StringBuilder(s);
+        obj.deleteCharAt(d);
+        System.out.print(obj);
+    }
+}
+Sample output:
+input:Reshma 2
+output:rehma
+Displaying DAY_7.txt.

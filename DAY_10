@@ -1,0 +1,241 @@
+1.SINGLE INHERITANCE:
+import java.util.*;
+class Grandfather{
+    void gen1(){
+        System.out.println("Silver");
+    }
+}
+class Father extends Grandfather{
+    void gen2(){
+        System.out.println("Gold");
+    }
+}
+public class Main
+{
+	public static void main(String[] args) {
+		Father f=new Father();
+		Grandfather g=new Grandfather();
+		g.gen1();
+		f.gen1();
+		f.gen2();
+	}
+}
+Output:
+Silver
+Silver
+Gold
+2.MULTILEVEL INHERITANCE
+import java.util.*;
+class Grandfather{
+    void gen1(){
+        System.out.println("Silver");
+    }
+}
+class Father extends Grandfather{
+    void gen2(){
+        System.out.println("Gold");
+    }
+}
+class Son extends Father{
+    void gen3(){
+        System.out.print("Diamond");
+    }
+}
+public class Main
+{
+	public static void main(String[] args) {
+	    System.out.println("----Multilevel inheritance----");
+	    System.out.println("Son's properties");
+		Son s= new Son();
+		s.gen3();
+		s.gen2();
+		s.gen1();
+		System.out.println("Father's properties");
+		Father f=new Father();
+		f.gen2();
+		f.gen1();
+		System.out.println("Grandfather's properties");
+		Grandfather g=new Grandfather();
+		g.gen1();
+	}
+}
+3.HIERARCHIAL INHERITANCE
+import java.util.*;
+class Father{
+    void gen1(){
+        System.out.println("Gold");
+    }
+}
+class Son extends Father{
+    void gen21(){
+        System.out.println("Diamond");
+    }
+}
+class  Daughter extends Father{
+    void gen22(){
+        System.out.println("Platinum");
+    }
+}
+public class Main
+{
+	public static void main(String[] args) {
+	    System.out.println("----Hierarchial inheritance----");
+	    System.out.println("Son's properties");
+		Son s= new Son();
+		s.gen21();
+		s.gen1();
+		System.out.println("Daughter's properties");
+		Daughter d=new Daughter();
+		d.gen22();
+		d.gen1();
+		System.out.println("Father's properties");
+		Father f=new Father();
+		f.gen1();
+	}
+}
+4.HYBRID INHERITANCE
+import java.util.*;
+class Grandfather{
+    void gen1(){
+        System.out.println("Gold");
+    }
+}
+class Father extends Grandfather{
+    void gen2(){
+        System.out.println("Diamond");
+    }
+}
+class  Son extends Father{
+    void gen3(){
+        System.out.println("Platinum");
+    }
+}
+class Mother extends Father{
+    void gen21(){
+        System.out.println("Cash");
+    }
+}
+public class Main
+{
+	public static void main(String[] args) {
+	    System.out.println("----Hybrid inheritance----");
+	    System.out.println("Son's properties");
+		Son s= new Son();
+		s.gen3();
+		s.gen2();
+		s.gen1();
+		System.out.println("Mother's properties");
+		Mother m=new Mother();
+		m.gen21();
+		m.gen2();
+		System.out.println("Father's properties");
+		Father f=new Father();
+		f.gen2();
+		f.gen1();
+		Grandfather g=new Grandfather();
+		g.gen1();
+	}
+}
+5.FINAL KEYWORD
+import java.util.*;
+final class A
+{
+    void display2(){
+        System.out.println("Class A");
+    }
+}
+class B extends A{
+    final void display1(){
+        System.out.println("Class B");
+    }
+}
+public class Main{
+    public static void main (String[] args) {
+        final a=5;
+        a=10;
+        B obj = new B();
+        obj.display1();
+        obj.display2();
+    }
+}
+OUTPUT:It throws an error
+6.BANK QUESTION
+import java.util.*;
+class BankAccount{
+    private String accountHolder;
+    private double balance;
+    BankAccount(String name,double balance)
+    {
+        this.accountHolder=name;
+        if(balance>=0)
+        this.balance=balance;
+    }
+    public String getAccountHolder(){
+        return accountHolder;
+    }
+    public double getBalance(){
+        return balance;
+    }
+    public void deposit(double amount){
+        if(amount>0){
+            balance=balance+amount;
+            System.out.print("Amount deposited");
+        }
+        else
+        System.out.print("Invalid deposit amount");
+    }
+    public void withdraw(double amount){
+        if(amount>0 && amount<=balance){
+            balance=balance-amount;
+            System.out.print("Withdraw successful");
+        }
+        else
+        System.out.print("Insufficient balance or Invalid amount");
+    }
+}
+class Main{
+    public static void main(String[] args){
+        BankAccount obj = new BankAccount("aaa",500);
+        System.out.println(obj.getAccountHolder());
+        System.out.println(obj.getBalance());
+        obj.deposit(2000);
+        System.out.println("Balance after deposit"+obj.getBalance());
+        obj.withdraw(1500);
+        System.out.println("Balance after withdraw "+obj.getBalance());
+    }
+}
+7.SUPER KEYWORD
+class A{
+    int a=10;
+    A()
+    {
+        System.out.println("SUPER CLASS CONSTRUCTOR");
+    }
+    void display(){
+        System.out.println("super class");
+    }
+}
+class B extends A{
+    int a=15;
+    B(){
+        super();
+        System.out.println("SUB CLASS CONSTRUCTOR");
+    }
+    void display(){
+        super.display();
+        System.out.println("sub class display method");
+        System.out.print("superclass variable :"+super.a);
+    }
+}
+class Main{
+    public static void main(String[] args){
+        B b=new B();
+        b.display();
+    }
+}
+OUTPUT:SUPER CLASS CONSTRUCTOR
+	   SUB CLASS CONSTRUCTOR
+	   super class
+	   sub class display method
+	   superclass variable :10
+Displaying DAY_10.txt.

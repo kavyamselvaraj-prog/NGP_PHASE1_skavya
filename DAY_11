@@ -1,0 +1,384 @@
+1.POLYMORPHISM:
+(i) DIFFERENT NUMBER OF PARAMETERS:
+import java.util.*;
+public class Main
+{
+    void add(int a,int b){
+        System.out.println(a+b);
+    }
+    void add(int a,int b,int c){
+        System.out.println(a+b+c);
+    }
+	public static void main(String[] args) {
+	    Scanner obj = new Scanner(System.in);
+	    int a=obj.nextInt();
+	    int b=obj.nextInt();
+	    int c=obj.nextInt();
+	    Main m = new Main();
+	    m.add(a,b);
+	    m.add(a,b,c);
+	}
+}
+Sample Output:
+input:3 5 3
+Output: 8
+        11
+
+(ii)DIFFERENT TYPES OF PARAMETER:
+import java.util.*;
+public class Main
+{
+    void display(int a,float b){
+        System.out.println(a+" "+b);
+    }
+    void display(double c,char d){
+        System.out.println(c+" "+d);
+    }
+	public static void main(String[] args) {
+	    Scanner obj = new Scanner(System.in);
+	    int a=obj.nextInt();
+	    float b=obj.nextFloat();
+	    double c=obj.nextDouble();
+	    char d=obj.next().charAt(0);
+	    Main m = new Main();
+	    m.display(a,b);
+	    m.display(c,d);
+	}
+}
+(iii)DIFFERENT ORDER OF PARAMETER
+import java.util.*;
+public class Main
+{
+    void display(int a,char b){
+        System.out.println(a+" "+b);
+    }
+    void display(char b,int a){
+        System.out.println(b+" "+a);
+    }
+	public static void main(String[] args) {
+	    Scanner obj = new Scanner(System.in);
+	    int a=obj.nextInt();
+	    char b=obj.next().charAt(0);
+	    Main m = new Main();
+	    m.display(a,b);
+	    m.display(b,a);
+	}
+}
+
+(iv)METHOD OVERLOADING
+You are asked to develop a Java application using the concept of Method Overloading.Create a class named Student with the following details:
+Student Information:
+- Student Name
+- Register Number
+- Subject Marks
+Requirements
+1. Create a class named Student.
+2. Declare the following instance variables:
+   - String studentName
+   - int registerNumber
+3. Create a constructor to initialize the student name and register number using user input.
+4. Create three overloaded methods with the same method name calculateTotal().
+Method	Description
+calculateTotal(int m1, int m2)	Calculate total of 2 subjects
+calculateTotal(int m1, int m2, int m3)	Calculate total of 3 subjects
+calculateTotal(int m1, int m2, int m3, int m4)	Calculate total of 4 subjects
+5. Get the number of subjects from the user.
+6. Based on the number of subjects, call the appropriate overloaded method.
+7. Display the student details and total marks.
+
+SOLUTION:
+import java.util.*;
+class Student{
+    String name;
+    int regno;
+    Student(String n,int r)
+    {
+        this.name=n;
+        this.regno=r;
+    }
+   int calculateTotal(int m1, int m2)
+    {
+        return m1+m2;
+    }
+    int calculateTotal(int m1, int m2, int m3)
+    {
+        return m1+m2+m3;
+    }
+    int calculateTotal(int m1, int m2, int m3, int m4)
+    {
+        return m1+m2+m3;
+    }
+    void display(int total)
+    {
+        System.out.println(" -----student details-------");
+        System.out.println("Student Name: "+name);
+ System.out.println("Enter  Student Register Name: "+regno);
+        System.out.println("Total Marks : "+total);
+        
+    }
+    public static void main (String[] args) {
+        Scanner obj=new Scanner(System.in);
+System.out.println("Enter Student Name:");
+        String name =obj.nextLine();
+System.out.println("Enter  Student Register Name:");  
+        int rno=obj.nextInt();
+        Student s=new Student(name,rno);
+System.out.println("Enter no of subjects");
+int n=obj.nextInt();
+int total=0;
+int m1,m2,m3,m4;
+switch(n)
+{
+    case 2:
+        System.out.print("Enter Mark 1 :");
+         m1=obj.nextInt();
+        System.out.print("Enter Mark 2 :");
+         m2=obj.nextInt();
+        total=s.calculateTotal(m1,m2);
+        break;
+    case 3:
+        System.out.print("Enter Mark 1 :");
+         m1=obj.nextInt();
+        System.out.print("Enter Mark 2 :");
+         m2=obj.nextInt();
+        System.out.print("Enter Mark 3 :");
+         m3=obj.nextInt();
+        total=s.calculateTotal(m1,m2,m3);
+        break;
+        case 4:
+        System.out.print("Enter Mark 1 :");
+         m1=obj.nextInt();
+        System.out.print("Enter Mark 2 :");
+         m2=obj.nextInt();
+        System.out.print("Enter Mark 3 :");
+         m3=obj.nextInt();
+        System.out.print("Enter Mark 4 :");
+         m4=obj.nextInt();
+        total=s.calculateTotal(m1,m2,m3,m4);
+        break;
+        default:
+        System.out.print("Invalid Input");
+}
+s.display(total);
+    }
+}
+
+2.METHOD OVERRIDING
+import java.util.*;
+class Payment{
+    void pay(){
+        System.out.print("Payment should be processed by bank.");
+    }
+}
+class Gpay extends Payment{
+    void pay(){
+        System.out.println("Pin is required.");
+    }
+}
+class Creditcard extends Payment{
+    void pay(){
+        System.out.println("Number and expiry date is required.");
+    }
+}
+class Main{
+    public static void main(String[] args){
+        Payment g=new Gpay();
+        g.pay();
+        Payment c=new Creditcard();
+        c.pay();
+    }
+}
+OUTPUT:
+Pin is required.
+Number and expiry date is required.
+
+(i) A software development company is developing a Shape Area Calculation System for an educational application. The application should calculate the area of different geometric shapes, including Circle, Rectangle, and Triangle.
+To ensure code reusability and achieve runtime polymorphism, the company decides to implement the application using Java Object-Oriented Programming concepts.
+Develop a Java program by fulfilling the following requirements:
+1. Create a parent class named Shape with a constructor to initialize the application and a method named calculateArea().
+2. Create three child classes named Circle, Rectangle, and Triangle that inherit the Shape class.
+3. Implement method overriding by overriding the calculateArea() method in all three child classes using their respective area formulas.
+4. Use parameterized constructors in the child classes to initialize the dimensions of each shape.
+5. Get the required dimensions (radius, length, breadth, base, and height) from the user using the Scanner class.
+6. Create objects for all three child classes and pass the user-entered values through their constructors.
+7. Invoke the overridden calculateArea() method using the respective objects to calculate and display the area of each shape.
+SOLUTION
+import java.util.*;
+class Shape{
+    Shape(){
+        System.out.println("Shape Area Calculator");
+    }
+    void calculateArea(){
+        System.out.println("");
+    }
+}
+class Circle extends Shape{
+    double rad;
+    Circle (double r){
+       this.rad=r; 
+    }
+    void calculateArea(){
+        double area=3.14*rad*rad;
+        System.out.println("Circle Area: "+area);
+    }
+}
+class Rectangle extends Shape{
+    double len,brd;
+    Rectangle(double l,double b){
+        this.len=l;
+        this.brd=b;
+    }
+    void calculateArea(){
+        double area=len*brd;
+        System.out.println("Rectangle Area: "+area);
+    }
+}
+class Triangle extends Shape{
+    double base,ht;
+    Triangle(double bs,double ht){
+        this.base=bs;
+        this.ht=ht;
+    }
+    void calculateArea(){
+        double area=1.5*base*ht;
+        System.out.println("Triangle Area: "+area);
+    }
+}
+class Main{
+    public static void main(String[] args){
+        Scanner obj = new Scanner(System.in);
+        System.out.println("Enter the radius:");
+        double r=obj.nextDouble();
+        System.out.println("Enter the length:");
+        double l= obj.nextDouble();
+        System.out.println("Enter the breadth:");
+        double b=obj.nextDouble();
+        System.out.println("Enter the base:");
+        double base = obj.nextDouble();
+        System.out.println("Enter the height:");
+        double h=obj.nextDouble();
+        Shape cc=new Circle(r);
+        Shape rr=new Rectangle(l,b);
+        Shape tt=new Triangle(base,h);
+        System.out.println("-----Area Results-----");
+        cc.calculateArea();
+        rr.calculateArea();
+        tt.calculateArea();
+    }
+}
+
+3.ABSTRACT CLASS
+import java.util.*;
+abstract class Vehicle{
+    abstract void start();
+}
+class Car extends Vehicle{
+    void start(){
+        System.out.println("Car starts by using the key.");
+    }
+}
+class Bike extends Vehicle{
+    void start(){
+        System.out.println("Bike starts by using self start.");
+    }
+}
+class Main{
+    public static void main(String[] args){
+        Car obj1 = new Car();
+        obj1.start();
+        Bike obj2 = new Bike();
+        obj2.start();
+    }
+}
+Output: Car starts by using the key.
+		Bike starts by using the self start.
+
+4.INTERFACE
+import java.util.*;
+interface Camera{
+    void photo();
+}
+interface Music{
+    void playsongs();
+}
+class Vivo implements Camera,Music{
+    public void photo(){
+        System.out.println("Clarity is good");
+    }
+    public void playsongs(){
+        System.out.println("Sound is clear without noise");
+    }
+}
+
+class Main{
+    public static void main(String[] args){
+        Vivo obj = new Vivo();
+        obj.photo();
+        obj.playsongs();
+    }
+}
+Output:Clarity is good
+	   Sound is clear without noise.
+(i)An online shopping application supports different payment methods such as Google Pay and Credit Card.
+The application wants to implement a common interface called Payment to process different payment methods.
+Requirements:
+1. Create an interface Payment.
+2. Declare an abstract method pay(double amount).
+3. Create two classes GooglePay and CreditCard that implement the interface.
+4. Override the pay() method in both classes.
+5. Get the payment amount and payment choice from the user.
+6. Display the payment details.
+SOLUTION:
+import java.util.*;
+interface Payment {
+    void pay(double amount);
+}
+
+class GooglePay implements Payment {
+    public void pay(double amount) {
+        System.out.println("Payment Method: Google Pay");
+        System.out.println("Amount Paid: Rs." + amount);
+        System.out.println("Payment Successful!");
+    }
+}
+
+class CreditCard implements Payment {
+    public void pay(double amount) {
+        System.out.println("Payment Method: Credit Card");
+        System.out.println("Amount Paid: Rs." + amount);
+        System.out.println("Payment Successful!");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter payment amount: ");
+        double amount = sc.nextDouble();
+
+        System.out.println("Choose Payment Method:");
+        System.out.println("1. Google Pay");
+        System.out.println("2. Credit Card");
+
+        System.out.print("Enter your choice: ");
+        int choice = sc.nextInt();
+
+        Payment p;
+
+        if (choice == 1) {
+            p = new GooglePay();
+            p.pay(amount);
+        }
+        else if (choice == 2) {
+            p = new CreditCard();
+            p.pay(amount);
+        }
+        else {
+            System.out.println("Invalid Payment Choice!");
+        }
+
+        sc.close();
+    }
+}

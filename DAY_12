@@ -1,0 +1,513 @@
+1.ArrayList:
+(i)import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		ArrayList obj = new ArrayList();
+		obj.add(10);
+		obj.add(30);
+		obj.add(34.55);
+		obj.add('a');
+		obj.add("Resh");
+		System.out.println(obj);
+	}
+}
+Output:[10,30,34.55,a,Resh]
+(ii) import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		ArrayList obj = new ArrayList();
+		Scanner sc = new Scanner(System.in);
+		int i;
+		int n = sc.nextInt();
+		for(i=0;i<n;i++){
+		    obj.add(sc.nextInt());
+		}
+		System.out.println(obj);
+	}
+}
+	Output:[10,20,30,40,50]
+(iii)import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		ArrayList<Integer> obj = new ArrayList<Integer>();
+		obj.add(10);
+		obj.add(20);
+		System.out.println(obj);
+	}
+}
+Output:[10,20]
+(iv)Get and Inserting the value.
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		ArrayList obj = new ArrayList();
+		Scanner sc = new Scanner(System.in);
+		int i,n;
+		n=sc.nextInt();
+		for(i=0;i<n;i++)
+		obj.add(sc.nextInt());
+		System.out.println(obj);
+		obj.add(1,50);
+		System.out.println(obj);
+		System.out.println(obj.get(3));
+	}
+}
+Output:[10,20,30,40]
+	   [10,50,20,30,40]
+	   30
+(v)Remove,add and find the size of the list.
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		ArrayList obj = new ArrayList();
+		Scanner sc = new Scanner(System.in);
+		int i,n;
+		n=sc.nextInt();
+		for(i=0;i<n;i++)
+		obj.add(sc.nextInt());
+		System.out.println(obj);
+		obj.add(1,50);
+		System.out.println(obj);
+		System.out.println(obj.get(3));
+		obj.set(1,100);
+		System.out.println(obj);
+		obj.remove(4);
+		System.out.println(obj);
+		obj.remove(Integer.valueOf(100));
+		System.out.println(obj);
+		System.out.println(obj.size());
+		System.out.println(obj.contains(10));
+		obj.clear();
+		System.out.println(obj);
+		System.out.println(obj.isEmpty());
+		System.out.println(obj.indexOf(10));
+		System.out.println(obj.lastIndexOf(10));
+	}
+}
+
+LINKED LIST THEORY PART:
+1. add()
+Used to add elements to the LinkedList.
+obj.add(10);
+obj.add(20);
+Output
+ 
+[10, 20]
+2. addFirst()
+Adds element at the beginning.
+obj.addFirst(5);
+Output
+[5, 10, 20]
+3. addLast()
+Adds element at the end.
+obj.addLast(30);
+Output
+[5, 10, 20, 30]
+4. get()
+Access a specific index element.
+obj.get(1);
+Output
+10
+5. getFirst()
+Returns the first element.
+obj.getFirst();
+Output
+5
+6. getLast()
+Returns the last element.
+obj.getLast();
+Output
+30
+7. set()
+Used to update/replace an element.
+obj.set(1, 100);
+Output
+[5, 100, 20, 30]
+8. remove()
+Removes element using index.
+obj.remove(2);
+Output
+[5, 100, 30]
+9. removeFirst()
+Removes the first element.
+obj.removeFirst();
+Output
+[100, 30]
+10. removeLast()
+Removes the last element.
+obj.removeLast();
+Output
+[100]
+11. contains()
+Checks whether element exists or not.
+obj.contains(100);
+Output
+true
+12. size()
+Returns total number of elements.
+obj.size();
+Output
+1
+13. clear()
+Removes all elements from the LinkedList.
+obj.clear();
+14. isEmpty()
+Checks whether list is empty.
+obj.isEmpty();
+
+EXAMPLE:
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		LinkedList obj = new LinkedList();
+		obj.add(10);
+		obj.add(20);
+		System.out.println("After adding the elements in the list: "+obj);
+		obj.addFirst(30);
+		System.out.println("Element added at the first: "+obj);
+		obj.addLast(40);
+		System.out.println("Element added to the last: "+obj);
+		System.out.println("Getting the 3 index value: "+obj.get(3));
+		System.out.println("Getting the first index value: "+obj.getFirst());
+		System.out.println("Getting the last index value: "+obj.getLast());
+		obj.set(1,100);
+		System.out.println("Replace an element: "+obj);
+		obj.remove(2);
+		System.out.println("Remove the element of the specific index: "+obj);
+		obj.removeFirst();
+		System.out.println("Remove the first element: "+obj);
+		obj.removeLast();
+		System.out.println("Remove the last element:  "+obj);
+		System.out.println("Check whether the element is present or not: "+obj.contains(100));
+		System.out.println("Size of the element: "+obj.size());
+		obj.clear();
+		System.out.println("Cleared all the elements: "+obj);
+		System.out.println("Check whether is empty or not: "+obj.isEmpty());
+		
+	}
+}
+
+EXERCISE FOR ARRAYLIST:
+1)A college wants to develop a simple Student Marks Management System using Java ArrayList.
+The application should collect marks from students and calculate their total and average marks.
+Problem Statement
+Create a Java program using a class called Student.
+Sample Input
+Enter 5 subject marks:
+80
+90
+75
+60
+85
+Expected Output
+Student Marks:
+80
+90
+75
+60
+85
+Total Marks: 390
+Average Marks: 78.0
+
+ANSWER:
+import java.util.*;
+public class Student
+{
+	public static void main(String[] args) {
+		ArrayList<Integer> m = new ArrayList();
+		Scanner sc = new Scanner(System.in);
+		int total=0;
+		int n=sc.nextInt();
+		System.out.println("Enter "+n+" Subject Marks:");
+		for(int i=0;i<n;i++){
+		m.add(sc.nextInt());
+		}
+		for(int marks:m){
+		    System.out.print(marks+" ");
+		    System.out.println();
+		    total+=marks;
+		}
+		System.out.println("Total Marks: "+total);
+		double avg = (double)(total/n);
+		System.out.println("Average marks: "+avg);
+		
+	}
+}
+2)Scenario: Supermarket Billing System
+A supermarket wants to develop a Java application to calculate customers' shopping bills. The application should collect the prices of 5 products and calculate the total amount, discount and final bill.
+Problem Statement
+Create a Java program using a class called Shopping.
+6. Calculate the discount based on the following conditions:
+Total purchase amount	Discount
+Below ₹1,000	        No discount
+₹1,000 – ₹2,999	          10%
+₹3,000 – ₹4,999	          15%
+₹5,000 and above	  20%
+Sample Input
+Enter 5 product prices:
+500
+1200
+800
+1500
+1000
+Expected Output
+Product Prices:
+500
+1200
+800
+1500
+1000
+Total Amount: Rs. 5000
+Discount: 20%
+Discount Amount: Rs. 1000
+Final Bill Amount: Rs. 4000
+
+SOLUTION:
+import java.util.*;
+public class Shopping
+{
+public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+  ArrayList<Integer>a=new ArrayList<Integer>();
+  int n,i;
+  n=sc.nextInt();
+  for(i=0;i<n;i++)
+  a.add(sc.nextInt());
+  int sum =0;
+  for(int num:a)
+  sum = sum+num;
+  System.out.println("Total amount:"+sum);
+  if(sum<1000)
+  System.out.println("Discount:0%");
+  else if(sum>=1000 &&sum<=2999){
+  System.out.println("discount:10%");
+  System.out.println("Final rate: "+(sum - (sum*0.10)));}
+  else if(sum>=3000&&sum<=4999){
+  System.out.println("Discount:15%");
+  System.out.println("Final rate: "+(sum - (sum*0.15)));}
+  else{
+  System.out.println("Discount:20%");
+  System.out.println("Final rate: "+(sum - (sum*0.20)));}
+}
+}
+-----------OR-------------
+import java.util.*;
+class Shopping 
+{
+    public static void main (String[] args) {
+        Scanner obj=new Scanner(System.in);
+ArrayList<Integer> p=new ArrayList();
+int t=0;
+
+int n=obj.nextInt();
+System.out.println("Enter product price");
+for(int i=0;i<n;i++)
+p.add(obj.nextInt());
+System.out.println("Product Prices :");
+for(int pc:p)
+{
+    System.out.print(pc+" ");
+    t+=pc;
+}
+System.out.println();
+double d=0;
+if(t>=5000)
+d=20;
+else if(t>=3000)
+d=15;
+else if(t>=1000)
+d=10;
+else 
+d=0;
+double da=d/100*t;
+double fa=t-da;
+System.out.println("Total Amount: Rs. "+t);
+System.out.println("Discount: "+d);
+System.out.println("Discount Amount: Rs. "+da);
+System.out.println("Final Bill Amount: Rs. "+fa);
+
+    }
+}
+
+STACK:
+1. push() 
+Adds an element to the top of the stack. 
+Stack<Integer> st = new Stack<>(); 
+st.push(10); 
+st.push(20); 
+st.push(30); 
+Output 
+[10, 20, 30] 
+2. pop() 
+Removes and returns the top element. 
+st.pop(); 
+Output 
+30 
+Stack becomes 
+[10, 20] 
+3. peek() 
+Returns the top element without removing it. 
+st.peek(); 
+Output 
+20 
+4. empty() 
+Checks whether the stack is empty. 
+st.empty(); 
+Output 
+false 
+5. search() 
+Returns the position of an element from the top (1-based). 
+st.search(10); 
+Output 
+2 
+6. add() 
+Adds an element to the end (inherited from Vector). 
+st.add(40); 
+Output 
+[10, 20, 40] 
+7. get() 
+Returns the element at the specified index. 
+st.get(1); 
+Output 
+20 
+8. set() 
+Updates an element. 
+st.set(1, 100); 
+Output 
+[10, 100, 40] 
+9. contains() 
+Checks whether an element exists. 
+st.contains(100); 
+Output 
+true 
+10. remove(int index) 
+Removes an element using its index. 
+st.remove(1); 
+Output 
+[10, 40] 
+11. remove(Object o) 
+Removes the specified element. 
+st.remove(Integer.valueOf(40)); 
+Output 
+[10] 
+12. clear() 
+Removes all elements. 
+st.clear(); 
+Output 
+[] 
+13. size() 
+Returns the number of elements. 
+st.size(); 
+Output 
+3 
+14. isEmpty() 
+Checks whether the stack is empty. 
+st.isEmpty(); 
+Output 
+true 
+15. firstElement() 
+Returns the bottom (first) element
+
+EXAMPLE:
+import java.util.*;
+class Main  {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Stack<Integer> st = new Stack<>();
+
+        System.out.println("Enter the number of elements to push:");
+        int n = sc.nextInt();
+
+        System.out.println("Enter " + n + " elements:");
+        for (int i = 0; i < n; i++) {
+            st.push(sc.nextInt());
+        }
+        System.out.println("Pushing elements: " + st);
+
+        System.out.println("Popped element: " + st.pop());
+        System.out.println("Stack after pop: " + st);
+
+        System.out.println("Peek element: " + st.peek());
+        System.out.println("Is stack empty (empty()): " + st.empty());
+
+        System.out.println("Enter element to search:");
+        int searchVal = sc.nextInt();
+        System.out.println("Position from top: " + st.search(searchVal));
+
+        System.out.println("Enter element to add:");
+        st.add(sc.nextInt());
+        System.out.println("Stack after add: " + st);
+
+        System.out.println("Enter index to get element:");
+        int getIdx = sc.nextInt();
+        System.out.println("Element at index " + getIdx + ": " + st.get(getIdx));
+
+        System.out.println("Enter index and new value to set:");
+        int setIdx = sc.nextInt();
+        int setVal = sc.nextInt();
+        st.set(setIdx, setVal);
+        System.out.println("Stack after set: " + st);
+
+        System.out.println("Enter element to check contains:");
+        int checkVal = sc.nextInt();
+        System.out.println("Contains " + checkVal + ": " + st.contains(checkVal));
+
+        System.out.println("Enter index to remove:");
+        int remIdx = sc.nextInt();
+        st.remove(remIdx);
+        System.out.println("Stack after remove by index: " + st);
+
+        System.out.println("Enter element value to remove:");
+        int remVal = sc.nextInt();
+        st.remove(Integer.valueOf(remVal));
+        System.out.println("Stack after remove by value: " + st);
+
+        st.clear();
+        System.out.println("Stack after clear: " + st);
+
+        System.out.println("Enter the number of elements to push again:");
+        int n2 = sc.nextInt();
+
+        System.out.println("Enter " + n2 + " elements:");
+        for (int i = 0; i < n2; i++) {
+            st.push(sc.nextInt());
+        }
+        System.out.println("Pushing elements: " + st);
+
+        System.out.println("Size of stack: " + st.size());
+        System.out.println("Is stack empty (isEmpty()): " + st.isEmpty());
+        System.out.println("First (bottom) element: " + st.firstElement());
+
+        sc.close();
+    }
+}
+
+VECTOR BUILT-IN FUNCTION:
+add(element)  	     -	Adds an element to the Vector.
+add(index, element)	 -	Adds an element at a specified index.
+get(index)			 -	Returns the element at the specified index.
+set(index, element)	 -	Replaces an element at the specified index.
+remove(index)		 -	Removes the element at the specified index.
+remove(element)		 -	Removes the specified element.
+size()				 -	Returns the number of elements in the Vector.
+capacity()			 -	Returns the current storage capacity of the Vector.
+contains(element)	 -	Checks whether the element exists in the Vector.
+isEmpty()			 -	Checks whether the Vector is empty.
+clear()				 -	Removes all elements from the Vector.
+firstElement()		 -	Returns the first element of the Vector.
+lastElement()		 -	Returns the last element of the Vector.
+indexOf(element)	 -	Returns the first occurrence index of an element.
+lastIndexOf(element) - 	Returns the last occurrence index of an element.
+elementAt(index)	 -	Returns the element at the specified index.
+addElement(element)	 -	Adds an element to the end of the Vector.
+removeElement(element)-	Removes the first occurrence of the specified element.
+removeAllElements()	 -	Removes all elements from the Vector.
+insertElementAt(element, index)	-	Inserts an element at the specified index.
+setSize(size)		 -	Changes the number of elements in the Vector.
+toArray()			 -	Converts the Vector into an array.
